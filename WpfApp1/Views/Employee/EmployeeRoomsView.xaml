@@ -1,0 +1,240 @@
+﻿<UserControl x:Class="WpfApp1.Views.Employee.EmployeeRoomsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F5F6FA">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20">
+
+            <TextBlock Text="Керування кімнатами"
+                       FontSize="25"
+                       FontWeight="Bold"
+                       Foreground="#202A44"/>
+
+            <TextBlock Text="Перегляд стану житлового фонду гуртожитків"
+                       Foreground="Gray"
+                       Margin="0,5,0,20"/>
+
+            <!-- Статистика -->
+            <UniformGrid Columns="4" Margin="0,0,0,20">
+
+                <Border Background="White" CornerRadius="8" Padding="15" Margin="4">
+                    <StackPanel>
+                        <TextBlock Text="Усього кімнат" Foreground="Gray"/>
+                        <TextBlock x:Name="RoomsCountText"
+                                   Text="0"
+                                   FontSize="27"
+                                   FontWeight="Bold"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White" CornerRadius="8" Padding="15" Margin="4">
+                    <StackPanel>
+                        <TextBlock Text="Загальна місткість" Foreground="Gray"/>
+                        <TextBlock x:Name="CapacityText"
+                                   Text="0"
+                                   FontSize="27"
+                                   FontWeight="Bold"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White" CornerRadius="8" Padding="15" Margin="4">
+                    <StackPanel>
+                        <TextBlock Text="Зайняті місця" Foreground="Gray"/>
+                        <TextBlock x:Name="OccupiedText"
+                                   Text="0"
+                                   FontSize="27"
+                                   FontWeight="Bold"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White" CornerRadius="8" Padding="15" Margin="4">
+                    <StackPanel>
+                        <TextBlock Text="Вільні місця" Foreground="Gray"/>
+                        <TextBlock x:Name="AvailableText"
+                                   Text="0"
+                                   FontSize="27"
+                                   FontWeight="Bold"/>
+                    </StackPanel>
+                </Border>
+
+            </UniformGrid>
+
+            <!-- Фільтри -->
+            <Border Background="White" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+                <StackPanel>
+                    <TextBlock Text="Пошук та фільтрація"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,10"/>
+
+                    <UniformGrid Columns="4">
+
+                        <StackPanel Margin="4">
+                            <TextBlock Text="Номер кімнати"/>
+                            <TextBox x:Name="SearchRoomBox"
+                                     Height="32"
+                                     TextChanged="Filter_Changed"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="4">
+                            <TextBlock Text="Гуртожиток"/>
+                            <TextBox x:Name="SearchDormitoryBox"
+                                     Height="32"
+                                     TextChanged="Filter_Changed"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="4">
+                            <TextBlock Text="Поверх"/>
+                            <TextBox x:Name="SearchFloorBox"
+                                     Height="32"
+                                     TextChanged="Filter_Changed"/>
+                        </StackPanel>
+
+                        <StackPanel Margin="4">
+                            <TextBlock Text="Стан кімнати"/>
+                            <ComboBox x:Name="StatusFilter"
+                                      Height="32"
+                                      SelectedIndex="0"
+                                      SelectionChanged="Filter_Changed">
+                                <ComboBoxItem Content="Усі"/>
+                                <ComboBoxItem Content="Вільна"/>
+                                <ComboBoxItem Content="Частково заселена"/>
+                                <ComboBoxItem Content="Повністю заселена"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- Список кімнат -->
+            <Border Background="White" CornerRadius="8" Padding="15">
+                <StackPanel>
+                    <TextBlock Text="Перелік кімнат"
+                               FontSize="17"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,12"/>
+
+                    <DataGrid x:Name="RoomsGrid"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              SelectionMode="Single"
+                              SelectionChanged="RoomsGrid_SelectionChanged"
+                              HeadersVisibility="Column"
+                              RowHeight="35"
+                              MinHeight="220">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Гуртожиток"
+                                                Binding="{Binding DormitoryName}"
+                                                Width="*"/>
+
+                            <DataGridTextColumn Header="Кімната"
+                                                Binding="{Binding RoomNumber}"
+                                                Width="80"/>
+
+                            <DataGridTextColumn Header="Поверх"
+                                                Binding="{Binding Floor}"
+                                                Width="65"/>
+
+                            <DataGridTextColumn Header="Місткість"
+                                                Binding="{Binding Capacity}"
+                                                Width="85"/>
+
+                            <DataGridTextColumn Header="Зайнято"
+                                                Binding="{Binding Occupied}"
+                                                Width="75"/>
+
+                            <DataGridTextColumn Header="Вільно"
+                                                Binding="{Binding Available}"
+                                                Width="70"/>
+
+                            <DataGridTextColumn Header="Бронювання"
+                                                Binding="{Binding BookingCount}"
+                                                Width="100"/>
+
+                            <DataGridTextColumn Header="Стан"
+                                                Binding="{Binding Status}"
+                                                Width="160"/>
+                        </DataGrid.Columns>
+
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- Детальна інформація -->
+            <Border Background="White"
+                    CornerRadius="8"
+                    Padding="15"
+                    Margin="0,15,0,0">
+
+                <StackPanel>
+                    <TextBlock Text="Інформація про кімнату"
+                               FontSize="17"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,12"/>
+
+                    <TextBlock x:Name="RoomDetailsText"
+                               Text="Оберіть кімнату зі списку."
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,15"/>
+
+                    <TextBlock Text="Поточні мешканці"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,8"/>
+
+                    <DataGrid x:Name="ResidentsGrid"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              MinHeight="100"
+                              MaxHeight="200">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ПІБ студента"
+                                                Binding="{Binding FullName}"
+                                                Width="*"/>
+                            <DataGridTextColumn Header="Студентський квиток"
+                                                Binding="{Binding StudentCardNumber}"
+                                                Width="160"/>
+                            <DataGridTextColumn Header="Група"
+                                                Binding="{Binding GroupName}"
+                                                Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Text="Активні та майбутні бронювання"
+                               FontWeight="SemiBold"
+                               Margin="0,18,0,8"/>
+
+                    <DataGrid x:Name="BookingsGrid"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              MinHeight="100"
+                              MaxHeight="200">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="№ бронювання"
+                                                Binding="{Binding BookingId}"
+                                                Width="120"/>
+                            <DataGridTextColumn Header="№ заявки"
+                                                Binding="{Binding ApplicationId}"
+                                                Width="100"/>
+                            <DataGridTextColumn Header="Початок"
+                                                Binding="{Binding StartDate}"
+                                                Width="*"/>
+                            <DataGridTextColumn Header="Завершення"
+                                                Binding="{Binding EndDate}"
+                                                Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

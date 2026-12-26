@@ -1,0 +1,329 @@
+﻿<Window x:Class="WpfApp1.Views.Admin.StatisticsReportsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Статистика та звіти"
+        Height="750"
+        Width="1100"
+        MinHeight="600"
+        MinWidth="850"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F6FA">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock Text="Статистика та звіти"
+                       FontSize="26"
+                       FontWeight="Bold"/>
+
+            <TextBlock x:Name="UpdatedText"
+                       Text="Дані ще не завантажено"
+                       Foreground="Gray"
+                       Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <!-- Основна частина -->
+        <TabControl Grid.Row="1"
+                    FontSize="14">
+
+            <!-- 1. Загальна статистика -->
+            <TabItem Header="Загальна статистика">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="18">
+
+                        <TextBlock Text="Загальні показники системи"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Margin="0,0,0,18"/>
+
+                        <UniformGrid Columns="3"
+                                     Rows="2"
+                                     Margin="0,0,0,15">
+
+                            <Border Background="White"
+                                    CornerRadius="8"
+                                    Padding="18"
+                                    Margin="5">
+                                <StackPanel>
+                                    <TextBlock Text="Гуртожитки"
+                                               Foreground="Gray"/>
+                                    <TextBlock x:Name="DormitoriesCountText"
+                                               Text="0"
+                                               FontSize="28"
+                                               FontWeight="Bold"
+                                               Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="White"
+                                    CornerRadius="8"
+                                    Padding="18"
+                                    Margin="5">
+                                <StackPanel>
+                                    <TextBlock Text="Кімнати"
+                                               Foreground="Gray"/>
+                                    <TextBlock x:Name="RoomsCountText"
+                                               Text="0"
+                                               FontSize="28"
+                                               FontWeight="Bold"
+                                               Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="White"
+                                    CornerRadius="8"
+                                    Padding="18"
+                                    Margin="5">
+                                <StackPanel>
+                                    <TextBlock Text="Загальна місткість"
+                                               Foreground="Gray"/>
+                                    <TextBlock x:Name="CapacityCountText"
+                                               Text="0"
+                                               FontSize="28"
+                                               FontWeight="Bold"
+                                               Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="White"
+                                    CornerRadius="8"
+                                    Padding="18"
+                                    Margin="5">
+                                <StackPanel>
+                                    <TextBlock Text="Зайняті місця"
+                                               Foreground="Gray"/>
+                                    <TextBlock x:Name="OccupiedCountText"
+                                               Text="0"
+                                               FontSize="28"
+                                               FontWeight="Bold"
+                                               Foreground="#16A34A"
+                                               Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="White"
+                                    CornerRadius="8"
+                                    Padding="18"
+                                    Margin="5">
+                                <StackPanel>
+                                    <TextBlock Text="Вільні місця"
+                                               Foreground="Gray"/>
+                                    <TextBlock x:Name="FreeCountText"
+                                               Text="0"
+                                               FontSize="28"
+                                               FontWeight="Bold"
+                                               Foreground="#2563EB"
+                                               Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="White"
+                                    CornerRadius="8"
+                                    Padding="18"
+                                    Margin="5">
+                                <StackPanel>
+                                    <TextBlock Text="Заселеність"
+                                               Foreground="Gray"/>
+                                    <TextBlock x:Name="OccupancyPercentText"
+                                               Text="0%"
+                                               FontSize="28"
+                                               FontWeight="Bold"
+                                               Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                        </UniformGrid>
+
+                        <TextBlock Text="Рівень заповненості всіх гуртожитків"
+                                   FontWeight="SemiBold"
+                                   Margin="5,10,5,8"/>
+
+                        <ProgressBar x:Name="TotalOccupancyBar"
+                                     Height="24"
+                                     Minimum="0"
+                                     Maximum="100"
+                                     Value="0"
+                                     Margin="5,0,5,10"/>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- 2. Статистика гуртожитків -->
+            <TabItem Header="По гуртожитках">
+                <Grid Margin="18">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Заселеність окремих гуртожитків"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,15"/>
+
+                    <DataGrid x:Name="DormitoriesGrid"
+                              Grid.Row="1"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              SelectionMode="Single"
+                              HeadersVisibility="Column"
+                              RowHeight="38"
+                              Background="White">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Гуртожиток"
+                                                Binding="{Binding DormitoryName}"
+                                                Width="2*"/>
+
+                            <DataGridTextColumn Header="Кімнат"
+                                                Binding="{Binding RoomsCount}"
+                                                Width="*"/>
+
+                            <DataGridTextColumn Header="Місткість"
+                                                Binding="{Binding Capacity}"
+                                                Width="*"/>
+
+                            <DataGridTextColumn Header="Зайнято"
+                                                Binding="{Binding Occupied}"
+                                                Width="*"/>
+
+                            <DataGridTextColumn Header="Вільно"
+                                                Binding="{Binding Free}"
+                                                Width="*"/>
+
+                            <DataGridTextColumn Header="Заселеність"
+                                                Binding="{Binding OccupancyPercent, StringFormat={}{0:F1}%}"
+                                                Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- 3. Статистика студентів -->
+            <TabItem Header="Студенти">
+                <Grid Margin="18">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Статистика студентів"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,15"/>
+
+                    <UniformGrid Grid.Row="1"
+                                 Columns="3"
+                                 Margin="0,0,0,20">
+
+                        <Border Background="White"
+                                CornerRadius="8"
+                                Padding="15"
+                                Margin="5">
+                            <StackPanel>
+                                <TextBlock Text="Усього студентів"
+                                           Foreground="Gray"/>
+                                <TextBlock x:Name="StudentsTotalText"
+                                           Text="0"
+                                           FontSize="26"
+                                           FontWeight="Bold"
+                                           Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="White"
+                                CornerRadius="8"
+                                Padding="15"
+                                Margin="5">
+                            <StackPanel>
+                                <TextBlock Text="Проживають"
+                                           Foreground="Gray"/>
+                                <TextBlock x:Name="StudentsLivingText"
+                                           Text="0"
+                                           FontSize="26"
+                                           FontWeight="Bold"
+                                           Foreground="#16A34A"
+                                           Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="White"
+                                CornerRadius="8"
+                                Padding="15"
+                                Margin="5">
+                            <StackPanel>
+                                <TextBlock Text="Без кімнати"
+                                           Foreground="Gray"/>
+                                <TextBlock x:Name="StudentsWithoutRoomText"
+                                           Text="0"
+                                           FontSize="26"
+                                           FontWeight="Bold"
+                                           Foreground="#2563EB"
+                                           Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                    </UniformGrid>
+
+                    <DataGrid x:Name="FacultyGrid"
+                              Grid.Row="2"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              HeadersVisibility="Column"
+                              RowHeight="38"
+                              Background="White">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Факультет"
+                                                Binding="{Binding FacultyName}"
+                                                Width="2*"/>
+
+                            <DataGridTextColumn Header="Кількість студентів"
+                                                Binding="{Binding StudentsCount}"
+                                                Width="*"/>
+
+                            <DataGridTextColumn Header="Проживають"
+                                                Binding="{Binding LivingCount}"
+                                                Width="*"/>
+
+                            <DataGridTextColumn Header="Без кімнати"
+                                                Binding="{Binding WithoutRoomCount}"
+                                                Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+
+        <!-- Нижні кнопки -->
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,15,0,0">
+
+            <Button Content="Оновити статистику"
+                    Padding="16,9"
+                    Margin="0,0,10,0"
+                    Background="#2563EB"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Click="Refresh_Click"/>
+
+            <Button Content="Закрити"
+                    Padding="20,9"
+                    Click="Close_Click"/>
+        </StackPanel>
+
+    </Grid>
+</Window>

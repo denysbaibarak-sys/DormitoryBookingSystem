@@ -1,0 +1,159 @@
+﻿<UserControl x:Class="WpfApp1.Views.Employee.EmployeeResidentsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F5F6FA">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Мешканці гуртожитків"
+                       FontSize="25"
+                       FontWeight="Bold"
+                       Foreground="#202B46"/>
+
+            <TextBlock Text="Перегляд інформації про студентів та історії їхнього проживання"
+                       FontSize="13"
+                       Foreground="#788197"
+                       Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <!-- Пошук і фільтри -->
+        <Border Grid.Row="1"
+                Background="White"
+                CornerRadius="10"
+                Padding="15"
+                Margin="0,0,0,15">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="1.2*"/>
+                    <ColumnDefinition Width="1.2*"/>
+                    <ColumnDefinition Width="1.2*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                    <TextBlock Text="Пошук мешканця"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,6"/>
+
+                    <TextBox x:Name="SearchBox"
+                             Height="34"
+                             Padding="8"
+                             VerticalContentAlignment="Center"
+                             TextChanged="SearchBox_TextChanged"
+                             ToolTip="Введіть ПІБ або номер студентського"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="5,0">
+                    <TextBlock Text="Гуртожиток"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,6"/>
+
+                    <ComboBox x:Name="DormitoryFilter"
+                              Height="34"
+                              SelectionChanged="Filter_SelectionChanged"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Margin="5,0">
+                    <TextBlock Text="Кімната"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,6"/>
+
+                    <ComboBox x:Name="RoomFilter"
+                              Height="34"
+                              SelectionChanged="Filter_SelectionChanged"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="3" Margin="5,0">
+                    <TextBlock Text="Статус"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,6"/>
+
+                    <ComboBox x:Name="StatusFilter"
+                              Height="34"
+                              SelectionChanged="Filter_SelectionChanged">
+                        <ComboBoxItem Content="Усі" IsSelected="True"/>
+                        <ComboBoxItem Content="Проживає"/>
+                        <ComboBoxItem Content="Заплановане заселення"/>
+                        <ComboBoxItem Content="Виселений"/>
+                    </ComboBox>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Таблиця мешканців -->
+        <Border Grid.Row="2"
+                Background="White"
+                CornerRadius="10"
+                Padding="10">
+
+            <DataGrid x:Name="ResidentsGrid"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      SelectionMode="Single"
+                      SelectionUnit="FullRow"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal"
+                      BorderThickness="0"
+                      RowHeight="42"
+                      ColumnHeaderHeight="40">
+
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn Header="ПІБ"
+                                        Binding="{Binding FullName}"
+                                        Width="2*"/>
+
+                    <DataGridTextColumn Header="Студентський квиток"
+                                        Binding="{Binding StudentCardNumber}"
+                                        Width="1.3*"/>
+
+                    <DataGridTextColumn Header="Група"
+                                        Binding="{Binding GroupName}"
+                                        Width="1*"/>
+
+                    <DataGridTextColumn Header="Гуртожиток"
+                                        Binding="{Binding DormitoryName}"
+                                        Width="1.2*"/>
+
+                    <DataGridTextColumn Header="Кімната"
+                                        Binding="{Binding RoomNumber}"
+                                        Width="0.7*"/>
+
+                    <DataGridTextColumn Header="Дата заселення"
+                                        Binding="{Binding CheckInDate, StringFormat={}{0:dd.MM.yyyy}}"
+                                        Width="1.1*"/>
+
+                    <DataGridTextColumn Header="Дата виселення"
+                                        Binding="{Binding CheckOutDate, StringFormat={}{0:dd.MM.yyyy}}"
+                                        Width="1.1*"/>
+
+                    <DataGridTextColumn Header="Статус"
+                                        Binding="{Binding DisplayStatus}"
+                                        Width="1.3*"/>
+
+                    <DataGridTemplateColumn Header="Дії" Width="110">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Переглянути"
+                                        Padding="7,5"
+                                        Click="Details_Click"
+                                        Tag="{Binding}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

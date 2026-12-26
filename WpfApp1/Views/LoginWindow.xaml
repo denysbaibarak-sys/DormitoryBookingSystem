@@ -1,0 +1,78 @@
+﻿<Window x:Class="WpfApp1.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Вхід до системи"
+        Height="520"
+        Width="430"
+        MinHeight="480"
+        MinWidth="400"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize">
+
+    <Grid Background="#F2F4F8">
+        <Border Background="White"
+                CornerRadius="12"
+                Padding="30"
+                Margin="20">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0"
+                           Text="Вхід до системи"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,30"/>
+
+                <StackPanel Grid.Row="1">
+                    <TextBlock Text="Логін або електронна пошта"
+                               FontSize="14"/>
+                    <TextBox x:Name="UsernameBox"
+                             Height="38"
+                             Padding="8"
+                             Margin="0,7,0,18"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2">
+                    <TextBlock Text="Пароль"
+                               FontSize="14"/>
+                    <PasswordBox x:Name="PasswordBox"
+                                 Height="38"
+                                 Padding="8"
+                                 Margin="0,7,0,22"/>
+                </StackPanel>
+
+                <Button Grid.Row="3"
+                        Content="Увійти"
+                        Height="42"
+                        Background="#2563EB"
+                        Foreground="White"
+                        FontSize="15"
+                        FontWeight="Bold"
+                        Margin="0,0,0,15"
+                        Click="LoginButton_Click"/>
+
+                <TextBlock Grid.Row="4"
+                           Text="Ще не маєте облікового запису?"
+                           HorizontalAlignment="Center"
+                           FontSize="13"
+                           Margin="0,5,0,10"/>
+
+                <Button Grid.Row="5"
+                        Content="Зареєструватися"
+                        Height="40"
+                        VerticalAlignment="Top"
+                        Click="RegisterButton_Click"/>
+
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

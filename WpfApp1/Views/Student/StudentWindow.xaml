@@ -1,0 +1,416 @@
+﻿<Window x:Class="WpfApp1.Views.Student.StudentWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Особистий кабінет студента"
+        Height="700"
+        Width="1150"
+        MinHeight="550"
+        MinWidth="850"
+        WindowStartupLocation="CenterScreen"
+        Background="#F3F5F9">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Border Grid.Column="0"
+                Background="#243247">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0"
+                            Margin="20">
+
+                    <TextBlock Text="ГУРТОЖИТОК"
+                               Foreground="White"
+                               FontSize="21"
+                               FontWeight="Bold"
+                               Margin="0,15,0,35"/>
+
+                    <TextBlock Text="КАБІНЕТ СТУДЕНТА"
+                               Foreground="#AAB8CA"
+                               FontSize="11"
+                               Margin="0,0,0,15"/>
+
+                    <Button Content="Головна"
+                            Click="Home_Click"
+                            Style="{StaticResource MenuButton}"/>
+
+                    <Button Content="Доступні кімнати"
+                            Click="Rooms_Click"
+                            Style="{StaticResource MenuButton}"/>
+
+                    <Button Content="Мої заявки"
+                            Click="Applications_Click"
+                            Style="{StaticResource MenuButton}"/>
+
+                    <Button Content="Моє бронювання"
+                            Click="Bookings_Click"
+                            Style="{StaticResource MenuButton}"/>
+
+                    <Button Content="Мій профіль"
+                            Click="Profile_Click"
+                            Style="{StaticResource MenuButton}"/>
+
+                </StackPanel>
+                <Button Grid.Row="1"
+                        Content="Вийти з облікового запису"
+                        Click="Logout_Click"
+                        Margin="15"
+                        Padding="10"
+                        Height="42"
+                        HorizontalAlignment="Stretch"
+                        Background="#A94343"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Cursor="Hand"/>
+            </Grid>
+        </Border>
+        <Grid Grid.Column="1"
+              Margin="25">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0"
+                        Margin="0,0,0,20">
+
+                <TextBlock x:Name="WelcomeText"
+                           Text="Вітаємо!"
+                           FontSize="27"
+                           FontWeight="Bold"
+                           Foreground="#243247"/>
+
+                <TextBlock Text="Особистий кабінет студента"
+                           FontSize="14"
+                           Foreground="Gray"
+                           Margin="0,5,0,0"/>
+
+            </StackPanel>
+            <Border Grid.Row="1"
+                    Background="White"
+                    CornerRadius="12"
+                    Padding="20">
+
+                <Grid>
+                    <Grid x:Name="DefaultSection">
+
+                        <StackPanel x:Name="DefaultTextSection">
+
+                            <TextBlock x:Name="SectionTitle"
+                   Text="Головна"
+                   FontSize="23"
+                   FontWeight="SemiBold"
+                   Foreground="#243247"
+                   Margin="0,0,0,15"/>
+
+                            <TextBlock x:Name="SectionDescription"
+                   Text="Оберіть потрібний розділ у меню."
+                   FontSize="15"
+                   Foreground="#555"
+                   TextWrapping="Wrap"/>
+
+                        </StackPanel>
+
+                        <ContentControl x:Name="DefaultContent"
+                    Visibility="Collapsed"/>
+
+                    </Grid>
+                    <Grid x:Name="RoomsSection"
+                          Visibility="Collapsed">
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0"
+                                    Margin="0,0,0,15">
+
+                            <TextBlock x:Name="RoomsPageTitle"
+                                       Text="Гуртожитки"
+                                       FontSize="25"
+                                       FontWeight="Bold"
+                                       Foreground="#243247"/>
+
+                            <TextBlock x:Name="RoomsPageDescription"
+                                       Text="Перегляд доступних гуртожитків та кімнат"
+                                       Foreground="Gray"
+                                       FontSize="13"
+                                       Margin="0,3,0,0"/>
+
+                        </StackPanel>
+                        <Grid Grid.Row="1"
+                              Margin="0,0,0,15">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox x:Name="SearchBox"
+                                     Grid.Column="0"
+                                     Height="35"
+                                     Padding="8"
+                                     FontSize="14"
+                                     VerticalContentAlignment="Center"
+                                     ToolTip="Пошук гуртожитку або кімнати"
+                                     TextChanged="SearchBox_TextChanged"/>
+
+                            <ComboBox x:Name="RoomTypeFilter"
+                                      Grid.Column="2"
+                                      Height="35"
+                                      Padding="5"
+                                      VerticalContentAlignment="Center"
+                                      SelectionChanged="RoomTypeFilter_SelectionChanged"/>
+
+                            <Button x:Name="BackToDormitoriesButton"
+                                    Grid.Column="3"
+                                    Content="До гуртожитків"
+                                    Margin="10,0,0,0"
+                                    Padding="12,5"
+                                    Background="#E8EDF5"
+                                    Foreground="#243247"
+                                    BorderThickness="0"
+                                    Cursor="Hand"
+                                    Click="BackToDormitories_Click"
+                                    Visibility="Collapsed"/>
+
+                        </Grid>
+                        <ScrollViewer x:Name="DormitoriesScroll"
+                                      Grid.Row="2"
+                                      VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Disabled">
+
+                            <ItemsControl x:Name="DormitoriesItemsControl">
+
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+
+                                        <Border Width="365"
+                                                Height="190"
+                                                Margin="0,0,15,15"
+                                                Padding="15"
+                                                BorderBrush="#DCE1E8"
+                                                BorderThickness="1"
+                                                CornerRadius="9"
+                                                Background="White">
+
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="140"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+
+                                                    <TextBlock Text="{Binding Name}"
+                                                               FontSize="18"
+                                                               FontWeight="Bold"
+                                                               Foreground="#243247"
+                                                               TextWrapping="Wrap"
+                                                               MaxHeight="45"/>
+
+                                                    <TextBlock Text="{Binding Address}"
+                                                               FontSize="12"
+                                                               Foreground="Gray"
+                                                               Margin="0,5,0,8"/>
+
+                                                    <TextBlock FontSize="12"
+                                                               Margin="0,0,0,3">
+                                                        <Run Text="Поверхів: "/>
+                                                        <Run Text="{Binding TotalFloors}"/>
+                                                    </TextBlock>
+
+                                                    <TextBlock FontSize="12"
+                                                               Margin="0,0,0,3">
+                                                        <Run Text="Кімнат: "/>
+                                                        <Run Text="{Binding TotalRooms}"/>
+                                                    </TextBlock>
+
+                                                    <TextBlock FontSize="12"
+                                                               Margin="0,0,0,7">
+                                                        <Run Text="Місць: "/>
+                                                        <Run Text="{Binding TotalPlaces}"/>
+                                                    </TextBlock>
+
+                                                    <Button Content="Кімнати →"
+                                                            Width="85"
+                                                            Height="27"
+                                                            HorizontalAlignment="Left"
+                                                            Background="#2864D9"
+                                                            Foreground="White"
+                                                            BorderThickness="0"
+                                                            Cursor="Hand"
+                                                            Tag="{Binding}"
+                                                            Click="OpenDormitoryRooms_Click"/>
+
+                                                </StackPanel>
+                                                <Border Grid.Column="1"
+                                                        Background="#EEF1F6"
+                                                        CornerRadius="5"
+                                                        Margin="5,0,0,0"
+                                                        ClipToBounds="True">
+
+                                                    <Image Source="{Binding ImagePath}"
+                                                           Stretch="UniformToFill"/>
+
+                                                </Border>
+
+                                            </Grid>
+                                        </Border>
+
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+
+                            </ItemsControl>
+                        </ScrollViewer>
+
+                        <Grid x:Name="DormitoryRoomsGrid"
+      Grid.Row="2"
+      Visibility="Collapsed">
+
+                            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+
+                                <ItemsControl x:Name="RoomCardsItemsControl">
+
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel Orientation="Horizontal"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+
+                                            <Border Width="365"
+                            MinHeight="225"
+                            Margin="0,0,15,15"
+                            Padding="15"
+                            BorderBrush="#DCE1E8"
+                            BorderThickness="1"
+                            CornerRadius="9"
+                            Background="White">
+
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="140"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel Grid.Column="0">
+
+                                                        <TextBlock Text="{Binding RoomNumber,
+                                    StringFormat=Кімната № {0}}"
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           Foreground="#243247"/>
+
+                                                        <TextBlock Text="{Binding DormitoryName}"
+                                           FontSize="12"
+                                           Foreground="Gray"
+                                           Margin="0,5,0,8"/>
+
+                                                        <TextBlock FontSize="12" Margin="0,0,0,3">
+                                    <Run Text="Поверх: "/>
+                                    <Run Text="{Binding Floor}"/>
+                                                        </TextBlock>
+
+                                                        <TextBlock FontSize="12" Margin="0,0,0,3">
+                                    <Run Text="Тип: "/>
+                                    <Run Text="{Binding RoomType}"/>
+                                                        </TextBlock>
+
+                                                        <TextBlock FontSize="12" Margin="0,0,0,3">
+                                    <Run Text="Місткість: "/>
+                                    <Run Text="{Binding Capacity}"/>
+                                                        </TextBlock>
+
+                                                        <TextBlock FontSize="12" Margin="0,0,0,3">
+                                    <Run Text="Зайнято: "/>
+                                    <Run Text="{Binding OccupiedPlaces}"/>
+                                                        </TextBlock>
+
+                                                        <TextBlock FontSize="12"
+                                           Foreground="#23834A"
+                                           FontWeight="SemiBold"
+                                           Margin="0,0,0,3">
+                                    <Run Text="Вільно: "/>
+                                    <Run Text="{Binding FreePlaces}"/>
+                                                        </TextBlock>
+
+                                                        <TextBlock FontSize="12"
+                                           FontWeight="SemiBold"
+                                           Margin="0,0,0,10">
+                                    <Run Text="Ціна: "/>
+                                    <Run Text="{Binding MonthlyPrice,
+                                        StringFormat={}{0:N2} грн/міс.}"/>
+                                                        </TextBlock>
+
+                                                        <Button Content="Подати заявку"
+                                        Height="30"
+                                        HorizontalAlignment="Left"
+                                        Padding="10,4"
+                                        Background="#2864D9"
+                                        Foreground="White"
+                                        BorderThickness="0"
+                                        Cursor="Hand"
+                                        Tag="{Binding}"
+                                        Click="SubmitRoomApplication_Click"/>
+
+                                                    </StackPanel>
+                                                    <Border Grid.Column="1"
+                                    Background="#EEF1F6"
+                                    CornerRadius="5"
+                                    Margin="5,0,0,0"
+                                    ClipToBounds="True">
+
+                                                        <Image Source="{Binding ImagePath}"
+                                       Stretch="UniformToFill"/>
+
+                                                    </Border>
+
+                                                </Grid>
+                                            </Border>
+
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+
+                                </ItemsControl>
+
+                            </ScrollViewer>
+                        </Grid>
+
+
+                    </Grid>
+
+                    <Grid x:Name="ApplicationsSection"
+                          Visibility="Collapsed">
+
+                        <ContentControl x:Name="ApplicationsContent"/>
+
+                    </Grid>
+
+                    <Grid x:Name="BookingsSection"
+      Visibility="Collapsed">
+                        <ContentControl x:Name="BookingsContent"/>
+                    </Grid>
+
+
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,132 @@
+﻿<Window x:Class="WpfApp1.Views.Admin.Dormitories.DormitoryEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Гуртожиток"
+        Height="700"
+        Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock x:Name="WindowTitle"
+                   Text="Додавання гуртожитку"
+                   FontSize="23"
+                   FontWeight="Bold"
+                   Margin="0,0,0,20"/>
+
+        <!-- Основний вміст із прокручуванням -->
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+
+            <StackPanel>
+
+                <TextBlock Text="Назва гуртожитку"/>
+                <TextBox x:Name="NameBox"
+                         Margin="0,5,0,12"/>
+
+                <TextBlock Text="Адреса"/>
+                <TextBox x:Name="AddressBox"
+                         Margin="0,5,0,12"/>
+
+                <TextBlock Text="Кількість поверхів"/>
+                <TextBox x:Name="FloorsBox"
+                         Margin="0,5,0,12"/>
+
+                <TextBlock Text="Телефон"/>
+                <TextBox x:Name="PhoneBox"
+                         Margin="0,5,0,12"/>
+
+                <TextBlock Text="Опис"/>
+                <TextBox x:Name="DescriptionBox"
+                         Height="75"
+                         Margin="0,5,0,15"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto"/>
+
+                <!-- Фотографія гуртожитку -->
+                <TextBlock Text="Фотографія гуртожитку"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,8"/>
+
+                <Border Height="170"
+                        BorderBrush="#D1D5DB"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Background="#F1F5F9"
+                        Margin="0,0,0,10">
+
+                    <Grid>
+                        <Image x:Name="DormitoryImagePreview"
+                               Stretch="Uniform"
+                               Margin="5"/>
+
+                        <TextBlock Text="Попередній перегляд фотографії"
+                                   Foreground="#9CA3AF"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   IsHitTestVisible="False">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility"
+                                            Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ElementName=DormitoryImagePreview, Path=Source}"
+                                                     Value="{x:Null}">
+                                            <Setter Property="Visibility"
+                                                    Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </Border>
+
+                <!-- Кнопки роботи з фотографією -->
+                <StackPanel Orientation="Horizontal"
+                            Margin="0,0,0,15">
+
+                    <Button Content="Обрати фотографію"
+                            Padding="12,8"
+                            Margin="0,0,10,0"
+                            Click="SelectImage_Click"/>
+
+                    <Button Content="Видалити фотографію"
+                            Padding="12,8"
+                            Click="RemoveImage_Click"/>
+
+                </StackPanel>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Кнопки керування -->
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,15,0,0">
+
+            <Button Content="Зберегти"
+                    Padding="18,9"
+                    Margin="0,0,10,0"
+                    Background="#2563EB"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Click="Save_Click"/>
+
+            <Button Content="Скасувати"
+                    Padding="18,9"
+                    Click="Cancel_Click"/>
+
+        </StackPanel>
+    </Grid>
+</Window>

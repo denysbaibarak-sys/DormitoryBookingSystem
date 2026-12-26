@@ -1,0 +1,179 @@
+﻿<UserControl x:Class="WpfApp1.Views.Student.StudentBookingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Background="#F5F7FB">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="0,0,0,20">
+            <TextBlock Text="Моє бронювання"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="#202938"/>
+
+            <TextBlock Text="Інформація про заброньовані кімнати та терміни проживання"
+                       FontSize="13"
+                       Foreground="#7B8494"
+                       Margin="0,7,0,0"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="BookingsItemsControl">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="White"
+                                    CornerRadius="12"
+                                    Padding="20"
+                                    Margin="0,0,0,15"
+                                    BorderBrush="#E5E9F0"
+                                    BorderThickness="1">
+
+                                <StackPanel>
+                                    <DockPanel Margin="0,0,0,15">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding DormitoryName}"
+                                                       FontSize="19"
+                                                       FontWeight="Bold"
+                                                       Foreground="#202938"/>
+
+                                            <TextBlock Text="{Binding Address}"
+                                                       FontSize="12"
+                                                       Foreground="#7B8494"
+                                                       Margin="0,5,0,0"/>
+                                        </StackPanel>
+
+                                        <Border Background="#E6F7ED"
+                                                CornerRadius="15"
+                                                Padding="12,6"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Top">
+                                            <TextBlock Text="{Binding StatusDisplay}"
+                                                       Foreground="#16834A"
+                                                       FontWeight="SemiBold"
+                                                       FontSize="12"/>
+                                        </Border>
+                                    </DockPanel>
+
+                                    <Border Height="1"
+                                            Background="#E9EDF3"
+                                            Margin="0,0,0,15"/>
+
+                                    <UniformGrid Columns="3"
+                                                 Rows="2">
+
+                                        <StackPanel Margin="0,0,10,15">
+                                            <TextBlock Text="Номер кімнати"
+                                                       Foreground="#7B8494"
+                                                       FontSize="12"/>
+                                            <TextBlock Text="{Binding RoomNumber}"
+                                                       FontSize="15"
+                                                       FontWeight="SemiBold"
+                                                       Margin="0,5,0,0"/>
+                                        </StackPanel>
+
+                                        <StackPanel Margin="0,0,10,15">
+                                            <TextBlock Text="Поверх"
+                                                       Foreground="#7B8494"
+                                                       FontSize="12"/>
+                                            <TextBlock Text="{Binding Floor}"
+                                                       FontSize="15"
+                                                       FontWeight="SemiBold"
+                                                       Margin="0,5,0,0"/>
+                                        </StackPanel>
+
+                                        <StackPanel Margin="0,0,10,15">
+                                            <TextBlock Text="Тип кімнати"
+                                                       Foreground="#7B8494"
+                                                       FontSize="12"/>
+                                            <TextBlock Text="{Binding RoomType}"
+                                                       FontSize="15"
+                                                       FontWeight="SemiBold"
+                                                       Margin="0,5,0,0"/>
+                                        </StackPanel>
+
+                                        <StackPanel Margin="0,0,10,0">
+                                            <TextBlock Text="Вартість за місяць"
+                                                       Foreground="#7B8494"
+                                                       FontSize="12"/>
+                                            <TextBlock Text="{Binding MonthlyPrice, StringFormat={}{0:N2} грн}"
+                                                       FontSize="15"
+                                                       FontWeight="SemiBold"
+                                                       Margin="0,5,0,0"/>
+                                        </StackPanel>
+
+                                        <StackPanel Margin="0,0,10,0">
+                                            <TextBlock Text="Дата заселення"
+                                                       Foreground="#7B8494"
+                                                       FontSize="12"/>
+                                            <TextBlock Text="{Binding StartDate, StringFormat={}{0:dd.MM.yyyy}}"
+                                                       FontSize="15"
+                                                       FontWeight="SemiBold"
+                                                       Margin="0,5,0,0"/>
+                                        </StackPanel>
+
+                                        <StackPanel Margin="0,0,10,0">
+                                            <TextBlock Text="Дата виселення"
+                                                       Foreground="#7B8494"
+                                                       FontSize="12"/>
+                                            <TextBlock Text="{Binding EndDate, StringFormat={}{0:dd.MM.yyyy}}"
+                                                       FontSize="15"
+                                                       FontWeight="SemiBold"
+                                                       Margin="0,5,0,0"/>
+                                        </StackPanel>
+
+                                    </UniformGrid>
+
+                                    <Border Height="1"
+                                            Background="#E9EDF3"
+                                            Margin="0,15,0,12"/>
+
+                                    <DockPanel>
+                                        <TextBlock Text="{Binding ResidentStatus}"
+                                                   Foreground="#526174"
+                                                   FontSize="12"
+                                                   VerticalAlignment="Center"/>
+
+                                        <TextBlock Text="{Binding BookingDate, StringFormat=Дата оформлення: {0:dd.MM.yyyy}}"
+                                                   Foreground="#7B8494"
+                                                   FontSize="12"
+                                                   HorizontalAlignment="Right"/>
+                                    </DockPanel>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <StackPanel x:Name="EmptyState"
+                        Visibility="Collapsed"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+
+                <TextBlock Text="⌕"
+                           FontSize="55"
+                           Foreground="#AAB3C2"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock Text="У вас поки немає бронювань"
+                           FontSize="19"
+                           FontWeight="SemiBold"
+                           Foreground="#344054"
+                           HorizontalAlignment="Center"
+                           Margin="0,10,0,0"/>
+
+                <TextBlock Text="Після підтвердження заявки інформація про бронювання з'явиться тут."
+                           FontSize="13"
+                           Foreground="#7B8494"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           MaxWidth="400"
+                           Margin="0,8,0,0"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,232 @@
+﻿<UserControl x:Class="WpfApp1.Views.Employee.EmployeeApplicationsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Background="#F3F5F9" Margin="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок і фільтр -->
+        <Grid Grid.Row="0" Margin="0,0,0,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+                <TextBlock Text="Заявки студентів"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="#243247"/>
+
+                <TextBlock Text="Перегляд та опрацювання заявок на поселення"
+                           Foreground="#777"
+                           Margin="0,5,0,0"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center">
+
+                <ComboBox x:Name="StatusFilter"
+                          Width="165"
+                          Height="35"
+                          Margin="0,0,10,0"
+                          SelectedIndex="0"
+                          SelectionChanged="StatusFilter_SelectionChanged">
+                    <ComboBoxItem Content="Усі заявки" Tag="All"/>
+                    <ComboBoxItem Content="Очікують розгляду" Tag="Pending"/>
+                    <ComboBoxItem Content="Схвалені" Tag="Approved"/>
+                    <ComboBoxItem Content="Відхилені" Tag="Rejected"/>
+                </ComboBox>
+
+                <Button Content="Оновити"
+                        Width="95"
+                        Height="35"
+                        Background="#243247"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Click="Refresh_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Основна частина -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="15"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Таблиця заявок -->
+            <Border Grid.Column="0"
+                    Background="White"
+                    CornerRadius="10"
+                    Padding="12">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Перелік заявок"
+                               FontSize="17"
+                               FontWeight="SemiBold"
+                               Foreground="#243247"
+                               Margin="0,0,0,12"/>
+
+                    <DataGrid x:Name="ApplicationsGrid"
+                              Grid.Row="1"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              SelectionUnit="FullRow"
+                              CanUserAddRows="False"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal"
+                              SelectionChanged="ApplicationsGrid_SelectionChanged">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="№"
+                                                Binding="{Binding ApplicationId}"
+                                                Width="45"/>
+
+                            <DataGridTextColumn Header="Студент"
+                                                Binding="{Binding StudentFullName}"
+                                                Width="*"/>
+
+                            <DataGridTextColumn Header="Кімната"
+                                                Binding="{Binding RoomNumber}"
+                                                Width="75"/>
+
+                            <DataGridTextColumn Header="Дата заявки"
+                                                Binding="{Binding ApplicationDate, StringFormat={}{0:dd.MM.yyyy}}"
+                                                Width="100"/>
+
+                            <DataGridTextColumn Header="Статус"
+                                                Binding="{Binding StatusDisplay}"
+                                                Width="125"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <!-- Детальна інформація -->
+            <Border Grid.Column="2"
+                    Background="White"
+                    CornerRadius="10"
+                    Padding="18">
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+
+                        <TextBlock Text="Інформація про заявку"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="#243247"
+                                   Margin="0,0,0,18"/>
+
+                        <TextBlock Text="Оберіть заявку зі списку"
+                                   x:Name="EmptyDetailsText"
+                                   Foreground="Gray"
+                                   TextWrapping="Wrap"/>
+
+                        <StackPanel x:Name="DetailsPanel"
+                                    Visibility="Collapsed">
+
+                            <TextBlock Text="Номер заявки"
+                                       Foreground="Gray"/>
+                            <TextBlock x:Name="ApplicationIdText"
+                                       FontWeight="SemiBold"
+                                       Margin="0,3,0,12"/>
+
+                            <TextBlock Text="ПІБ студента"
+                                       Foreground="Gray"/>
+                            <TextBlock x:Name="StudentNameText"
+                                       FontWeight="SemiBold"
+                                       TextWrapping="Wrap"
+                                       Margin="0,3,0,12"/>
+
+                            <TextBlock Text="Студентський квиток"
+                                       Foreground="Gray"/>
+                            <TextBlock x:Name="StudentCardText"
+                                       FontWeight="SemiBold"
+                                       Margin="0,3,0,12"/>
+
+                            <TextBlock Text="Факультет"
+                                       Foreground="Gray"/>
+                            <TextBlock x:Name="FacultyText"
+                                       FontWeight="SemiBold"
+                                       Margin="0,3,0,12"/>
+
+                            <TextBlock Text="Група"
+                                       Foreground="Gray"/>
+                            <TextBlock x:Name="GroupText"
+                                       FontWeight="SemiBold"
+                                       Margin="0,3,0,12"/>
+
+                            <Separator Margin="0,5,0,12"/>
+
+                            <TextBlock Text="Гуртожиток"
+                                       Foreground="Gray"/>
+                            <TextBlock x:Name="DormitoryText"
+                                       FontWeight="SemiBold"
+                                       Margin="0,3,0,12"/>
+
+                            <TextBlock Text="Номер кімнати"
+                                       Foreground="Gray"/>
+                            <TextBlock x:Name="RoomText"
+                                       FontWeight="SemiBold"
+                                       Margin="0,3,0,12"/>
+
+                            <TextBlock Text="Бажаний період проживання"
+                                       Foreground="Gray"/>
+                            <TextBlock x:Name="PeriodText"
+                                       FontWeight="SemiBold"
+                                       TextWrapping="Wrap"
+                                       Margin="0,3,0,12"/>
+
+                            <TextBlock Text="Дата подання"
+                                       Foreground="Gray"/>
+                            <TextBlock x:Name="ApplicationDateText"
+                                       FontWeight="SemiBold"
+                                       Margin="0,3,0,12"/>
+
+                            <TextBlock Text="Коментар студента"
+                                       Foreground="Gray"/>
+                            <TextBlock x:Name="CommentText"
+                                       TextWrapping="Wrap"
+                                       Margin="0,3,0,15"/>
+
+                            <TextBlock Text="Статус заявки"
+                                       Foreground="Gray"/>
+                            <TextBlock x:Name="StatusText"
+                                       FontWeight="Bold"
+                                       Margin="0,3,0,15"/>
+
+                            <Button x:Name="ApproveButton"
+                                    Content="Схвалити заявку"
+                                    Height="40"
+                                    Background="#287A52"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    Margin="0,0,0,8"
+                                    Click="Approve_Click"/>
+
+                            <Button x:Name="RejectButton"
+                                    Content="Відхилити заявку"
+                                    Height="40"
+                                    Background="#B94343"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    Click="Reject_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
